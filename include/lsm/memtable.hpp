@@ -32,6 +32,7 @@ public:
 
     void put(string key, string value);
     void remove(string key);
+    void clear() noexcept;
     [[nodiscard]] LookupResult get(string_view key) const;
 
     [[nodiscard]] size_t entry_count() const noexcept;

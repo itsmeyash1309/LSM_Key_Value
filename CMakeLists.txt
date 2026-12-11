@@ -12,6 +12,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Core LSM storage engine library
 add_library(lsm_core
     src/memtable.cpp
+    src/wal.cpp
+    src/sstable.cpp
     src/db.cpp
 )
 
@@ -42,4 +44,12 @@ if(BUILD_TESTING)
     add_executable(lsm_tests tests/memtable_test.cpp)
     target_link_libraries(lsm_tests PRIVATE lsm_core)
     add_test(NAME lsm_tests COMMAND lsm_tests)
+
+    add_executable(wal_tests tests/wal_test.cpp)
+    target_link_libraries(wal_tests PRIVATE lsm_core)
+    add_test(NAME wal_tests COMMAND wal_tests)
+
+    add_executable(sstable_tests tests/sstable_test.cpp)
+    target_link_libraries(sstable_tests PRIVATE lsm_core)
+    add_test(NAME sstable_tests COMMAND sstable_tests)
 endif()

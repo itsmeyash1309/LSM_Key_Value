@@ -34,6 +34,11 @@ void MemTable::remove(string key) {
     table_.emplace(move(key), nullopt);
 }
 
+void MemTable::clear() noexcept {
+    table_.clear();
+    memory_usage_bytes_ = 0;
+}
+
 LookupResult MemTable::get(string_view key) const {
     const auto it = table_.find(key);
     if (it == table_.end()) {
