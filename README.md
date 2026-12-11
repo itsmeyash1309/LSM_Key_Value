@@ -1,32 +1,10 @@
-# LSM-KV (LevelDB-Style Key-Value Store)
+# lsm
 
-A clean, modern C++20 embedded Key-Value storage engine modeled after LevelDB, designed for learning LSM-tree internals step by step.
+Simple embedded key-value store in C++20, modeled after LevelDB.
 
-## Project Structure
+Currently implements the `KVStore` interface (`put`, `get`, `remove`) backed by an in-memory sorted `MemTable` with tombstone deletions.
 
-```text
-.
-├── CMakeLists.txt
-├── include/lsm/
-│   ├── kv_store.hpp   # Abstract KVStore interface (put, get, remove)
-│   ├── memtable.hpp   # In-memory sorted MemTable with tombstone markers
-│   └── db.hpp         # DB implementation backed by MemTable
-├── src/
-│   ├── memtable.cpp
-│   └── db.cpp
-├── examples/
-│   └── main.cpp       # Small demo showing CRUD + tombstones
-└── tests/
-    └── memtable_test.cpp
-```
-
-## Key Concepts Implemented
-
-- **Sorted `MemTable` (`std::map` + `std::less<>`)**: Keeps keys sorted lexicographically (ready for future SSTable flushes) and supports zero-allocation `std::string_view` lookups.
-- **Tombstone Deletions**: `remove(key)` writes `std::nullopt` instead of erasing the entry from the map. `MemTable::get()` distinguishes between `Found`, `Deleted` (tombstone), and `NotFound` so future on-disk SSTable layers will not resurface deleted keys.
-- **Memory Accounting**: Tracks approximate byte usage in `MemTable::memory_usage_bytes()` to know when a MemTable is ready to flush.
-
-## Build & Run
+## Build & Test
 
 ```bash
 cmake -S . -B build

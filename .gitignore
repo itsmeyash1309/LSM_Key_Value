@@ -1,0 +1,14 @@
+# Build artifacts
+build/
+cmake-build-*/
+out/
+
+# CMake / clangd
+compile_commands.json
+.cache/
+
+# macOS / Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
